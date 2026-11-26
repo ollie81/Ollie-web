@@ -101,6 +101,11 @@ export default function Chat() {
   const [playingMessageId, setPlayingMessageId] = useState<string | null>(null);
   const [recording, setRecording] = useState(false);
   const [voiceNotice, setVoiceNotice] = useState<{ text: string; upgrade?: boolean } | null>(null);
+  // Voice is Premium-only (free users get text). null until
+  // /settings/usage answers, so a slow or failed load never locks
+  // voice for someone who might be Premium -- the server still
+  // refuses free voice either way (402).
+  const [isPremium, setIsPremium] = useState<boolean | null>(null);
   // Reporting a reply (see sendReport). Reported replies are tracked
   // by clientId here rather than as a field on `messages`, because
   // changing `messages` scrolls the chat to the bottom.
@@ -127,7 +132,10 @@ export default function Chat() {
     (async () => {
       const [history, usage] = await Promise.all([getHistory(), getUsage().catch(() => null)]);
       setMessages(history.map(rowToMessage));
-      if (usage) setStreak(usage.current_streak ?? 0);
+      if (usage) {
+        setStreak(usage.current_streak ?? 0);
+        setIsPremium(usage.is_premium);
+      }
       setLoadingHistory(false);
 
       // Arrived from a Home quick-action chip ("Plan my day", "Study
@@ -255,6 +263,12 @@ export default function Chat() {
   // ---- voice input: mic button in the input bar ----
   async function startRecording() {
     if (recording || isTyping) return;
+    // A known free user is told straight away, before the browser asks
+    // for the microphone or anything is recorded and uploaded.
+    if (isPremium === false) {
+      setVoiceNotice({ text: t('chat.voicePremiumChat'), upgrade: true });
+      return;
+    }
     setVoiceNotice(null);
     try {
       const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
