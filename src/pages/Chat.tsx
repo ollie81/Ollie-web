@@ -60,6 +60,14 @@ export default function Chat() {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const location = useLocation();
+  // "Do It With Me": a Home button opens the chat in a mode (plan my
+  // day, study...). It lasts for this whole chat, like the Android
+  // app (chat_screen.dart's _activeMode): every message, typed or
+  // spoken, carries it, so Ollie stays in the mode after its opener.
+  const [{ mode: activeMode, modeLabel }] = useState(() => {
+    const navState = location.state as { mode?: string; modeLabel?: string } | null;
+    return { mode: navState?.mode ?? null, modeLabel: navState?.modeLabel ?? null };
+  });
   const [messages, setMessages] = useState<Message[]>([]);
   const [input, setInput] = useState('');
   const [isTyping, setIsTyping] = useState(false);
@@ -144,11 +152,10 @@ export default function Chat() {
       // handling. Best-effort: a failure here just means the chat
       // opens silently, which is still a perfectly usable screen.
       // Text, not voice -- see playReply's comment for why.
-      const navState = location.state as { mode?: string } | null;
-      if (navState?.mode) {
+      if (activeMode) {
         setIsTyping(true);
         try {
-          const { reply } = await getModeStarter(navState.mode);
+          const { reply } = await getModeStarter(activeMode);
           setMessages((m) => [...m, { clientId: uid(), id: null, text: reply, isOllie: true }]);
           setHeader(emotionalHeaderFor(reply));
         } catch {
@@ -193,7 +200,7 @@ export default function Chat() {
   async function requestReply(userMsg: Message) {
     setIsTyping(true);
     try {
-      const response = await sendMessage(userMsg.text);
+      const response = await sendMessage(userMsg.text, activeMode);
       setMessages((m) =>
         m.map((msg) => (msg.clientId === userMsg.clientId ? { ...msg, id: response.user_message_id } : msg)),
       );
@@ -309,7 +316,7 @@ export default function Chat() {
     setVoiceNotice(null);
     setIsTyping(true);
     try {
-      const result = await chatVoice(blob, `voice.${recordingExtRef.current}`, undefined, true);
+      const result = await chatVoice(blob, `voice.${recordingExtRef.current}`, activeMode, true);
       const userMsg: Message = { clientId: uid(), id: null, text: result.transcribed_text, isOllie: false };
       const ollieMsg: Message = { clientId: uid(), id: result.message_id, text: result.reply, isOllie: true };
       setMessages((m) => [...m, userMsg, ollieMsg]);
@@ -340,7 +347,7 @@ export default function Chat() {
         <OllieOrb size={40} breathing />
         <div className="chat-header__titles">
           <span className="chat-header__name">{t('chat.name')}</span>
-          <span className="chat-header__status">{t('chat.status')}</span>
+          <span className="chat-header__status">{modeLabel ?? t('chat.status')}</span>
         </div>
         <div className="chat-header__spacer" />
         {streak > 0 && (
