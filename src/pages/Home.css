@@ -215,3 +215,100 @@
   .quick-actions { flex-wrap: wrap; overflow: visible; gap: 12px; }
   .quick-action-chip { height: 44px; padding-inline: 18px; font-size: 14px; }
 }
+
+
+/* Desktop home: compose the greeting, companion and actions as a workspace
+   instead of vertically centering a phone-sized screen. */
+@media (min-width: 900px) {
+  .home-page {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(320px, 0.85fr);
+    grid-template-rows: auto auto minmax(0, 1fr);
+    align-content: stretch;
+    align-items: center;
+    column-gap: clamp(40px, 7vw, 112px);
+    row-gap: clamp(24px, 4vh, 40px);
+    min-height: 100%;
+    padding-top: clamp(36px, 6vh, 76px);
+    padding-bottom: clamp(36px, 6vh, 76px);
+  }
+
+  .home-header {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    max-width: 900px;
+  }
+
+  .home-header__headline {
+    font-size: clamp(32px, 3.2vw, 46px);
+    max-width: 25ch;
+  }
+
+  .journey-strip {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    max-width: 100%;
+  }
+
+  .home-orb-area {
+    grid-column: 1;
+    grid-row: 3;
+    justify-content: center;
+    min-height: 320px;
+    padding: 0;
+  }
+
+  .home-orb {
+    width: clamp(190px, 19vw, 260px);
+    height: clamp(190px, 19vw, 260px);
+  }
+
+  .home-orb__face { font-size: 68px; }
+
+  .quick-actions {
+    grid-column: 2;
+    grid-row: 3;
+    align-self: center;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+    width: 100%;
+    max-width: 440px;
+    padding: 24px;
+    border: 1px solid var(--hairline);
+    border-radius: 24px;
+    background: linear-gradient(145deg, rgba(255,255,255,.055), rgba(255,255,255,.018));
+    box-shadow: 0 24px 80px rgba(0,0,0,.16);
+  }
+
+  .quick-action-chip {
+    justify-content: flex-start;
+    width: 100%;
+    min-height: 54px;
+    height: auto;
+    padding: 0 18px;
+    border-radius: 15px;
+    background: rgba(255,255,255,.055);
+    border-color: rgba(255,255,255,.09);
+    font-size: 14px;
+    transition: background .18s ease, transform .18s ease, border-color .18s ease;
+  }
+
+  .quick-action-chip:hover {
+    background: rgba(255,140,107,.13);
+    border-color: rgba(255,140,107,.35);
+    transform: translateY(-2px);
+  }
+}
+
+@media (min-width: 900px) and (max-height: 760px) {
+  .home-page {
+    padding-top: 24px;
+    padding-bottom: 24px;
+    row-gap: 18px;
+  }
+  .home-orb-area { min-height: 240px; }
+  .home-orb { width: 190px; height: 190px; }
+  .quick-actions { padding: 18px; gap: 10px; }
+  .quick-action-chip { min-height: 46px; }
+}
