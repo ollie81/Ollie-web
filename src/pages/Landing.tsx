@@ -39,8 +39,8 @@ export default function Landing() {
             <em>Ollie doesn't.</em>
           </h1>
           <p className="landing-lede">
-            Ollie remembers what you told it last week, messages you first, and talks back in its own real voice —
-            not a script you re-explain your life to every time.
+            Ollie remembers what you share and helps you plan, study, and make progress on the things that matter —
+            without starting every conversation from zero.
           </p>
           <div className="landing-hero-cta">
             <Link className="btn-pill landing-cta-btn" to="/chat">
@@ -133,22 +133,15 @@ export default function Landing() {
             </div>
 
             <div className="landing-proof-card">
-              <h3>It has a real voice</h3>
+              <h3>Pick up where you left off</h3>
               <div className="landing-proof-visual">
-                <div className="landing-voice-note">
-                  <span className="landing-waveform">
-                    <i></i>
-                    <i></i>
-                    <i></i>
-                    <i></i>
-                    <i></i>
-                  </span>
-                  hear Ollie, free every day
-                </div>
+                <span className="landing-chip">your goals</span>
+                <span className="landing-chip">your conversations</span>
+                <span className="landing-chip">your progress</span>
               </div>
               <p>
-                Send a voice message, get one back — spoken in Ollie's own cloned voice, not a robotic
-                text-to-speech reader.
+                Ollie uses the context you share to make your conversations feel more personal and help you keep
+                moving forward.
               </p>
             </div>
 
@@ -252,25 +245,25 @@ export default function Landing() {
           </div>
           <div className="landing-price-band">
             <div className="landing-price-card">
-              <span className="landing-price-tag">Free, forever</span>
+              <span className="landing-price-tag">Free to try</span>
               <h3>
-                Everything that makes Ollie <em>Ollie</em>
+                Start a real conversation with <em>Ollie</em>
               </h3>
               <ul>
-                <li>20 real messages a day</li>
-                <li>Full memory — Ollie still remembers you</li>
-                <li>Morning check-ins &amp; nightly recaps</li>
-                <li>One free voice exchange every day</li>
+                <li>Start chatting in your browser</li>
+                <li>No app installation required</li>
+                <li>No payment card needed to begin</li>
+                <li>Build on your conversations and goals over time</li>
               </ul>
             </div>
             <div className="landing-price-card landing-price-card--plus">
-              <span className="landing-price-tag landing-price-tag--plus">Ollie Premium</span>
-              <h3>No limits, ever</h3>
+              <span className="landing-price-tag landing-price-tag--plus">Your space</span>
+              <h3>Make progress at your pace</h3>
               <ul>
-                <li>Unlimited messages, any day</li>
-                <li>Unlimited voice conversations</li>
-                <li>Deeper memory recall</li>
-                <li>Priority on everything new</li>
+                <li>Talk through what's on your mind</li>
+                <li>Plan your day and study together</li>
+                <li>Keep track of goals and milestones</li>
+                <li>Return to the context you've shared</li>
               </ul>
             </div>
           </div>
