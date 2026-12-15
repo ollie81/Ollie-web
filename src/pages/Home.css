@@ -193,3 +193,25 @@
   white-space: nowrap;
 }
 
+
+
+/* ---- desktop home dashboard refinement ---- */
+@media (min-width: 900px) {
+  .home-page {
+    width: min(100%, 1440px);
+    margin-inline: auto;
+    padding-top: clamp(32px, 5vh, 64px);
+    padding-bottom: 48px;
+    gap: 24px;
+  }
+  .home-header { align-items: center; gap: 14px; }
+  .home-header__headline { font-size: clamp(30px, 3vw, 42px); max-width: 24ch; }
+  .home-header__greeting { font-size: 14px; }
+  .home-header__subtext { font-size: 16px; max-width: 60ch; }
+  .home-icon-btn { width: 48px; height: 48px; }
+  .journey-strip { max-width: 760px; padding: 16px 20px; }
+  .home-orb-area { min-height: 220px; flex: 0 0 auto; padding: 24px 0; }
+  .home-orb { width: 220px; height: 220px; }
+  .quick-actions { flex-wrap: wrap; overflow: visible; gap: 12px; }
+  .quick-action-chip { height: 44px; padding-inline: 18px; font-size: 14px; }
+}
