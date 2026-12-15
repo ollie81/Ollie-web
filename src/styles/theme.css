@@ -222,3 +222,14 @@ a {
     border-right: 1px solid var(--hairline);
   }
 }
+
+
+/* ---- desktop workspace layout ---- */
+@media (min-width: 900px) {
+  :root { --content-max-width: 1440px; }
+  .page-shell {
+    max-width: min(1440px, 100%);
+    padding-left: clamp(28px, 4vw, 64px);
+    padding-right: clamp(28px, 4vw, 64px);
+  }
+}
