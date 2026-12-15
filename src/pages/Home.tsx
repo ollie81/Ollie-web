@@ -122,6 +122,40 @@ export default function Home() {
         </button>
       </div>
 
+
+      <section className="desktop-progress-panel" aria-label="Your progress">
+        <div className="desktop-progress-panel__heading">
+          <span className="desktop-progress-panel__eyebrow">YOUR SPACE</span>
+          <h2>Your progress</h2>
+        </div>
+        <div className="desktop-progress-stats">
+          <div className="desktop-progress-stat">
+            <strong>{streak}</strong>
+            <span>Day streak</span>
+          </div>
+          <div className="desktop-progress-stat">
+            <strong>{recentCount}</strong>
+            <span>Journey moments</span>
+          </div>
+        </div>
+        <div className="desktop-goals">
+          <h3>Active goals</h3>
+          {activeGoals.length > 0 ? (
+            activeGoals.slice(0, 3).map((goal, index) => (
+              <div className="desktop-goal-row" key={goal.id ?? goal.title ?? index}>
+                <span className="desktop-goal-dot" aria-hidden="true" />
+                <span>{goal.title}</span>
+              </div>
+            ))
+          ) : (
+            <p className="desktop-goals-empty">Your goals will appear here when you add them to your journey.</p>
+          )}
+        </div>
+        <button className="desktop-progress-link" onClick={() => navigate('/our-space')}>
+          Open your journey <span aria-hidden="true">→</span>
+        </button>
+      </section>
+
       <div className="quick-actions">
         {actions.map((action) => (
           <button

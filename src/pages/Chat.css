@@ -379,3 +379,32 @@
     box-shadow: 0 0 0 8px rgba(229, 57, 53, 0);
   }
 }
+
+
+/* ---- desktop chat refinement ---- */
+@media (min-width: 900px) {
+  .chat-page {
+    width: min(100%, 1440px);
+    margin-inline: auto;
+    padding-inline: clamp(24px, 4vw, 64px);
+  }
+  .chat-header {
+    padding: 20px 8px;
+  }
+  .chat-messages {
+    width: min(100%, 1040px);
+    margin-inline: auto;
+    padding: 20px clamp(20px, 4vw, 56px);
+    gap: 18px;
+  }
+  .bubble-col { max-width: min(72%, 720px); }
+  .bubble { font-size: 16px; line-height: 1.6; padding: 15px 20px; }
+  .chat-input-bar {
+    width: min(100%, 1040px);
+    margin-inline: auto;
+    padding: 16px clamp(20px, 4vw, 56px) 24px;
+    gap: 14px;
+  }
+  .chat-input { min-height: 56px; }
+  .chat-send, .chat-mic { width: 48px; height: 48px; }
+}
