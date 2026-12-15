@@ -22,8 +22,8 @@ export default function Landing() {
             <OllieOrb size={30} />
             Ollie
           </Link>
-          <Link className="btn-pill btn-pill--ghost landing-nav-cta" to="/chat">
-            Try it free
+          <Link className="btn-pill landing-nav-cta" to="/chat">
+            Start free chat →
           </Link>
         </nav>
       </div>
